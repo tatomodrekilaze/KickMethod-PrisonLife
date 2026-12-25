@@ -1,6 +1,6 @@
 # KickMethod-PrisonLife
 
-> independent research into prison life's AC, physics replication and network ownership.
+> Game: https://www.roblox.com/games/155615604/Prison-Life
 
 <img width="1917" height="975" alt="Screenshot" src="https://github.com/user-attachments/assets/9a825ba3-3c05-40c3-a346-8d205cdd077c" />
 
@@ -61,8 +61,6 @@ the whole reason im documenting this is because aesthetical finally started upda
 **if these guys lose their little lego monopolies after a single update then so be it lmao.**
 
 ---
-
-> [!NOTE]
 > **Personal note:** i only used AI to help with some code cleanup and error handling, the rest was written by me ive personally tested and modified the entire script so dw you're not running some random unknown ai slop <3
 
 *— MadScientist*
