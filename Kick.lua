@@ -3,7 +3,7 @@ local Players = game:GetService("Players")
 local Rep = game:GetService("ReplicatedStorage")
 
 local me = Players.LocalPlayer
-local autoTarget = "PROYUNCU4219"
+local autoTarget = "USERNAME" -- change this
 
 -- animations that are banned by games anticheat
 local banned = {
