@@ -24,8 +24,59 @@ i started investigating the AC behavior around IY's `bang` and `jerk off` animat
 
 initially i thought there was some vulnerable kick remote but that doesnt appear to be the case. the issue seems to be how the AC handles replicated state and attributes violations to clients.
 
+### Reviewed Implementations
+
+<details>
+<summary><strong>Implementation #1 — Basic Method</strong></summary>
+
+<br>
+
+Initial implementation associated with animation-based AC detection and vehicle replication.
+
+**Research focus:**
+
+- Animation replication
+- Vehicle assemblies
+- AC attribution
+
+</details>
+
+<details>
+<summary><strong>Implementation #2 — ForceKick (pl_admin)</strong></summary>
+
+<br>
+
+Standalone ForceKick extracted from `pl_admin`.
+
+**Research focus:**
+
+- Vehicle management
+- Network ownership
+- Physics replication
+- Character lifecycle management
+- Persistent execution
+
+</details>
+
+<details>
+<summary><strong>Implementation #3 — MadScientist</strong></summary>
+
+<br>
+
+My independent experimental implementation.
+
+**Research focus:**
+
+- Spatial calculations
+- Coordinate transformations
+- Event-driven state monitoring
+- Concurrent task management
+- State recovery and validation
+
+</details>
+
 > [!NOTE]
-> i havent seen aesthetical's serverside code though so i cant confirm the exact check responsible.
+> the exact serverside detection logic remains unconfirmed. executable reproductions should be disclosed privately to the developer.
 
 ## Implementation
 
