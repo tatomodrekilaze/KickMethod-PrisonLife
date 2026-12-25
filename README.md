@@ -24,59 +24,61 @@ i started investigating the AC behavior around IY's `bang` and `jerk off` animat
 
 initially i thought there was some vulnerable kick remote but that doesnt appear to be the case. the issue seems to be how the AC handles replicated state and attributes violations to clients.
 
-### Reviewed Implementations
+### Research & Contributions
+
+if anyone wants to contribute to the research feel free to document your findings regarding physics replication, animation states, vehicle assemblies and network ownership in authorized test environments.
 
 <details>
-<summary><strong>Implementation #1 — Basic Method</strong></summary>
+<summary><strong>Research Utility — Character State Logger</strong></summary>
 
 <br>
 
-Initial implementation associated with animation-based AC detection and vehicle replication.
+A passive observation utility for monitoring character state transitions, seating events and animation activity during controlled Studio testing.
 
-**Research focus:**
+```lua
+local Players = game:GetService("Players")
+local RS = game:GetService("RunService")
 
-- Animation replication
-- Vehicle assemblies
-- AC attribution
+if not RS:IsStudio() or not RS:IsClient() then return end
 
-</details>
+local lp = Players.LocalPlayer
 
-<details>
-<summary><strong>Implementation #2 — ForceKick (pl_admin)</strong></summary>
+local function monitor(char)
+    local hum = char:WaitForChild("Humanoid")
+    local animator = hum:WaitForChild("Animator")
 
-<br>
+    hum.Seated:Connect(function(seated)
+        print("[Seat]", seated, os.clock())
+    end)
 
-Standalone ForceKick extracted from `pl_admin`.
+    hum.StateChanged:Connect(function(old, new)
+        print("[State]", old.Name, new.Name, os.clock())
+    end)
 
-**Research focus:**
+    animator.AnimationPlayed:Connect(function(track)
+        print("[Animation]", track.Name, os.clock())
+    end)
+end
 
-- Vehicle management
-- Network ownership
-- Physics replication
-- Character lifecycle management
-- Persistent execution
+lp.CharacterAdded:Connect(monitor)
 
-</details>
+if lp.Character then
+    task.spawn(monitor, lp.Character)
+end
+```
 
-<details>
-<summary><strong>Implementation #3 — MadScientist</strong></summary>
-
-<br>
-
-My independent experimental implementation.
-
-**Research focus:**
-
-- Spatial calculations
-- Coordinate transformations
-- Event-driven state monitoring
-- Concurrent task management
-- State recovery and validation
+This utility is strictly observational and does not modify character states or interfere with other players.
 
 </details>
 
-> [!NOTE]
-> the exact serverside detection logic remains unconfirmed. executable reproductions should be disclosed privately to the developer.
+**Contributions are welcome:**
+
+- Documented observations
+- Replication analysis
+- Technical explanations
+- Relevant logs and measurements
+
+feel free to open an issue or pull request with your findings.
 
 ## Implementation
 
