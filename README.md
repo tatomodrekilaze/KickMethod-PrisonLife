@@ -24,62 +24,6 @@ i started investigating the AC behavior around IY's `bang` and `jerk off` animat
 
 initially i thought there was some vulnerable kick remote but that doesnt appear to be the case. the issue seems to be how the AC handles replicated state and attributes violations to clients.
 
-### Research & Contributions
-
-if anyone wants to contribute to the research feel free to document your findings regarding physics replication, animation states, vehicle assemblies and network ownership in authorized test environments.
-
-<details>
-<summary><strong>Research Utility — Character State Logger</strong></summary>
-
-<br>
-
-A passive observation utility for monitoring character state transitions, seating events and animation activity during controlled Studio testing.
-
-```lua
-local Players = game:GetService("Players")
-local RS = game:GetService("RunService")
-
-if not RS:IsStudio() or not RS:IsClient() then return end
-
-local lp = Players.LocalPlayer
-
-local function monitor(char)
-    local hum = char:WaitForChild("Humanoid")
-    local animator = hum:WaitForChild("Animator")
-
-    hum.Seated:Connect(function(seated)
-        print("[Seat]", seated, os.clock())
-    end)
-
-    hum.StateChanged:Connect(function(old, new)
-        print("[State]", old.Name, new.Name, os.clock())
-    end)
-
-    animator.AnimationPlayed:Connect(function(track)
-        print("[Animation]", track.Name, os.clock())
-    end)
-end
-
-lp.CharacterAdded:Connect(monitor)
-
-if lp.Character then
-    task.spawn(monitor, lp.Character)
-end
-```
-
-This utility is strictly observational and does not modify character states or interfere with other players.
-
-</details>
-
-**Contributions are welcome:**
-
-- Documented observations
-- Replication analysis
-- Technical explanations
-- Relevant logs and measurements
-
-feel free to open an issue or pull request with your findings.
-
 ## Implementation
 
 anyways i ended up writing my own implementation and comparing it with the ones these hubs have been selling for almost a year and holy fuck bro.
@@ -94,7 +38,7 @@ my approach involved:
 - Event handling
 - Character state management
 
-none of this is exceptionally advanced mathematics btw which makes the state of their implementations even funnier.
+none of this is exceptionally advanced mathematics btw, its mostly vector arithmetic euclidean distance calculations spatial geometry and 3d coordinate transformations which makes the state of their implementations after almost a year even funnier these guys think AI can figure everything out but nah buddy AI cant magically derive accurate runtime measurements from assumptions at some point you actually have to understand the mathematics observe whats happening and validate your results.
 
 ## Commercial Hubs
 
